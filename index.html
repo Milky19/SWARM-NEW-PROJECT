@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PythonLife | Master DevOps & DevSecOps with AWS</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-hover: #1a2540;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #0b1120;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.125rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Highlights Bar */
+    .stats {
+      max-width: 1000px;
+      margin: 2rem auto 4rem;
+      padding: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 1.75rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Styling */
+    section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Curriculum Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: transform 0.25s, background 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tech Stack Pills */
+    .tools-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .tool-pill {
+      padding: 0.6rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Enroll / CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Python<span>Life</span></a>
+      <nav>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#tools">Tools</a>
+        <a href="#features">Why Us</a>
+        <a href="#enroll">Enroll</a>
+      </nav>
+      <a href="#enroll" class="btn btn-primary">Join Now</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <span class="badge">🔥 Taught in Telugu • Beginner to Advanced</span>
+    <h1>Master <span>DevOps & DevSecOps</span> with AWS Cloud</h1>
+    <p>
+      Learn to design, automate, secure, and deploy scalable cloud applications with hands-on real-world projects in Linux, Docker, Kubernetes, Terraform, CI/CD, and AWS.
+    </p>
+    <div class="hero-buttons">
+      <a href="#enroll" class="btn btn-primary">Start Learning Today</a>
+      <a href="#curriculum" class="btn btn-outline">Explore Syllabus</a>
+    </div>
+  </div>
+
+  <!-- Highlights -->
+  <div class="stats">
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p>Hands-On Practical Labs</p>
+    </div>
+    <div class="stat-item">
+      <h3>Telugu</h3>
+      <p>Clear & Simple Explanation</p>
+    </div>
+    <div class="stat-item">
+      <h3>15+ Tools</h3>
+      <p>Industry DevOps Stack</p>
+    </div>
+    <div class="stat-item">
+      <h3>Real-Time</h3>
+      <p>Enterprise Capstone Projects</p>
+    </div>
+  </div>
+
+  <!-- Curriculum Section -->
+  <section id="curriculum">
+    <div class="section-header">
+      <h2>Course Curriculum</h2>
+      <p>Step-by-step roadmap from core fundamentals to production deployments</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card-icon">🐧</span>
+        <h3>1. Linux & Git Fundamentals</h3>
+        <p>Master Linux administration, shell scripting, file permissions, and Git/GitHub version control workflows.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">☁️</span>
+        <h3>2. AWS Core Cloud Services</h3>
+        <p>Build cloud infrastructure using EC2, S3, IAM, VPC, CloudWatch, ECR, and ECS with best practices.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">⚙️</span>
+        <h3>3. CI/CD Automation</h3>
+        <p>Automate build, test, and deployment pipelines using Jenkins and modern continuous delivery workflows.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🐳</span>
+        <h3>4. Docker & Kubernetes</h3>
+        <p>Containerize applications with Docker and orchestrate microservices at scale using Kubernetes.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🏗️</span>
+        <h3>5. Infrastructure as Code</h3>
+        <p>Provision and manage repeatable cloud infrastructure automatically using Terraform.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>6. DevSecOps & Monitoring</h3>
+        <p>Integrate secrets management, vulnerability scanning, logging, alerting, and blue-green/canary deployments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section id="tools">
+    <div class="section-header">
+      <h2>Tools & Technologies Covered</h2>
+      <p>Gain practical experience with the most in-demand cloud and DevOps stack</p>
+    </div>
+
+    <div class="tools-wrap">
+
