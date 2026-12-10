@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  aws:
+    image: hanvitha/aws
+    ports:
+      - 82:80
+    deploy:
+      replicas: 3
+  devops:
+    image: hanvitha/devops
+    ports:
+      - 83:80
+    deploy:
+      replicas: 3
+  linux:
+    image: hanvitha/linux
+    ports:
+      - 84:80
+    deploy:
+      replicas: 3
+  python:
+    image: hanvitha/python
+    ports:
+      - 85:80
+    deploy:
+      replicas: 3
