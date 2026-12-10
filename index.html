@@ -9,14 +9,14 @@
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #061410;
-      --bg-card: #0d241d;
-      --bg-card-hover: #14352b;
-      --primary: #10b981;
-      --secondary: #f59e0b;
+      --bg-dark: #0e0918;
+      --bg-card: #19112b;
+      --bg-card-hover: #24193e;
+      --primary: #a855f7;
+      --secondary: #f43f5e;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(16, 185, 129, 0.2);
+      --text-muted: #a1a1aa;
+      --border: rgba(168, 85, 247, 0.22);
     }
 
     * {
@@ -38,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 20, 16, 0.88);
+      background: rgba(14, 9, 24, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -90,13 +90,13 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #061410;
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.35);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 6px 25px rgba(244, 63, 94, 0.45);
     }
 
     .btn-outline {
@@ -106,7 +106,7 @@
     }
 
     .btn-outline:hover {
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(168, 85, 247, 0.14);
     }
 
     /* Hero Section */
@@ -121,12 +121,12 @@
       display: inline-block;
       padding: 0.4rem 1rem;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--primary);
+      background: rgba(168, 85, 247, 0.14);
+      color: #d8b4fe;
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 1.25rem;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.35);
     }
 
     .hero h1 {
@@ -257,17 +257,18 @@
       font-weight: 600;
       font-size: 0.95rem;
       color: var(--text-main);
+      transition: border-color 0.2s, color 0.2s;
     }
 
     .tool-pill:hover {
       border-color: var(--secondary);
-      color: var(--secondary);
+      color: #fda4af;
     }
 
     /* Enroll / CTA Box */
     .cta-box {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(244, 63, 94, 0.16));
+      border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 20px;
       padding: 3.5rem 2rem;
       text-align: center;
@@ -399,6 +400,3 @@
   <section id="tools">
     <div class="section-header">
       <h2>Tools & Technologies Covered</h2>
-      <p>Gain practical experience with the most in-demand cloud and DevOps stack</p>
-    </div>
-
